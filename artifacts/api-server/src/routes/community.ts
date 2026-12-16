@@ -28,8 +28,9 @@ function fullName(p: Pick<Profile, "firstName" | "lastName" | "username">): stri
   return `${p.firstName ?? ""} ${p.lastName ?? ""}`.trim() || p.username;
 }
 
+// Callers always guard with `req.isAuthenticated()` before calling this, so req.user is set.
 async function currentProfile(req: Request): Promise<Profile> {
-  const u = req.user;
+  const u = req.user!;
   return getOrCreateProfile(u.id, u.username ?? u.id, u.firstName, u.lastName, u.profileImageUrl);
 }
 

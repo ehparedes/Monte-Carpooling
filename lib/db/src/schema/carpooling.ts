@@ -16,6 +16,7 @@ export const tripStatusEnum = pgEnum("trip_status", [
 ]);
 
 export const bookingStatusEnum = pgEnum("booking_status", [
+  "pending",
   "confirmed",
   "cancelled",
 ]);

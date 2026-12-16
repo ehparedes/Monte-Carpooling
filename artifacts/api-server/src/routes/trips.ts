@@ -1,6 +1,5 @@
 import { Router, type IRouter } from "express";
 import { sendPushToProfile } from "./push";
-import { sendPushToProfile } from "./push";
 import { db } from "@workspace/db";
 import { profilesTable, tripsTable, bookingsTable, ratingsTable } from "@workspace/db/schema";
 import { eq, and, sql, avg, or } from "drizzle-orm";

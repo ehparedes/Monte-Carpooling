@@ -7,12 +7,12 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { TOWNS } from "@/lib/constants";
 import { Search, MapPin, Calendar as CalendarIcon, Car, HandHeart, Users, Trash2, Phone, CheckCircle2, XCircle, ChevronDown, ChevronUp } from "lucide-react";
-import { useSearchTrips } from "@workspace/api-client-react";
+import { useSearchTrips, getSearchTripsQueryKey } from "@workspace/api-client-react";
 import { Link } from "wouter";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { getApiUrl } from "@/lib/api";
 import { toast } from "sonner";
-import { useAuth } from "@workspace/replit-auth-web";
+import { useAuth } from "@workspace/google-auth-web";
 
 function avatarSrc(url: string | null): string | undefined {
   if (!url) return undefined;
@@ -282,14 +282,16 @@ export default function Home() {
   const { user } = useAuth();
   const queryClient = useQueryClient();
 
+  const recentParams = { status: "scheduled" as const };
   const { data: recentData, isLoading: loadingRecent } = useSearchTrips(
-    { status: "scheduled" },
-    { query: { enabled: !searched && activeTab === "viajes" } }
+    recentParams,
+    { query: { queryKey: getSearchTripsQueryKey(recentParams), enabled: !searched && activeTab === "viajes" } }
   );
 
+  const searchParams = { origin: origin || undefined, destination: destination || undefined, date: date || undefined, status: "scheduled" as const };
   const { data: searchData, isLoading: loadingSearch } = useSearchTrips(
-    { origin: origin || undefined, destination: destination || undefined, date: date || undefined, status: "scheduled" },
-    { query: { enabled: searched && activeTab === "viajes" } }
+    searchParams,
+    { query: { queryKey: getSearchTripsQueryKey(searchParams), enabled: searched && activeTab === "viajes" } }
   );
 
   const { data: requestsData, isLoading: loadingRequests } = useQuery({

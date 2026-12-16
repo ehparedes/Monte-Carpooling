@@ -2,7 +2,7 @@ import { CommunityGate, needsCommunityGate, type CommunityStatus } from "./commu
 import { ReactNode, useState } from "react";
 import { Link, useLocation } from "wouter";
 import { Store, Home, MapPin, MessageCircle, User, Shield, Car } from "lucide-react";
-import { useAuth } from "@workspace/replit-auth-web";
+import { useAuth } from "@workspace/google-auth-web";
 import { motion, AnimatePresence } from "framer-motion";
 import { OnboardingModal } from "./onboarding-modal";
 import { useQuery } from "@tanstack/react-query";

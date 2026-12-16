@@ -89,6 +89,7 @@ export interface Trip {
 export type BookingStatus = (typeof BookingStatus)[keyof typeof BookingStatus];
 
 export const BookingStatus = {
+  pending: "pending",
   confirmed: "confirmed",
   cancelled: "cancelled",
 } as const;

@@ -1,5 +1,5 @@
 import { Layout } from "@/components/layout";
-import { useAdminGetUsers, useAdminGetTrips, useAdminDeleteUser, useDeleteTrip, useGetMyProfile } from "@workspace/api-client-react";
+import { useAdminGetUsers, useAdminGetTrips, useAdminDeleteUser, useDeleteTrip, useGetMyProfile, getAdminGetUsersQueryKey, getAdminGetTripsQueryKey } from "@workspace/api-client-react";
 import { Button } from "@/components/ui/button";
 import { Trash2, Users, Map } from "lucide-react";
 import { useState } from "react";
@@ -14,8 +14,8 @@ export default function AdminPanel() {
   const [tab, setTab] = useState<"users" | "trips">("users");
   const { toast } = useToast();
 
-  const { data: usersData, refetch: refetchUsers } = useAdminGetUsers({ query: { enabled: !!profile?.isAdmin && tab === "users" } });
-  const { data: tripsData, refetch: refetchTrips } = useAdminGetTrips({ query: { enabled: !!profile?.isAdmin && tab === "trips" } });
+  const { data: usersData, refetch: refetchUsers } = useAdminGetUsers({ query: { queryKey: getAdminGetUsersQueryKey(), enabled: !!profile?.isAdmin && tab === "users" } });
+  const { data: tripsData, refetch: refetchTrips } = useAdminGetTrips({ query: { queryKey: getAdminGetTripsQueryKey(), enabled: !!profile?.isAdmin && tab === "trips" } });
 
   const { mutate: deleteUser } = useAdminDeleteUser();
   const { mutate: deleteTrip } = useDeleteTrip();

@@ -76,7 +76,7 @@ export default function Terms() {
 
             <h3 className="font-bold mt-5 mb-2 text-foreground">Datos que recopilamos</h3>
             <ul className="text-sm text-muted-foreground leading-relaxed list-disc pl-4 space-y-1">
-              <li><strong>Datos de cuenta:</strong> nombre, apellido, usuario (provistos por Replit Auth).</li>
+              <li><strong>Datos de cuenta:</strong> nombre, apellido, usuario (provistos por tu cuenta de Google al iniciar sesión).</li>
               <li><strong>Datos de perfil:</strong> DNI, teléfono, datos del vehículo (que vos ingresás voluntariamente).</li>
               <li><strong>Datos de uso:</strong> viajes publicados, reservas realizadas, mensajes de chat.</li>
               <li><strong>Datos de dispositivo:</strong> token de notificaciones push (solo con tu permiso).</li>
