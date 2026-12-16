@@ -1,7 +1,7 @@
 import { InviteCallout } from "@/components/invite-callout";
 import { Layout } from "@/components/layout";
 import { useGetMyProfile, useUpdateMyProfile } from "@workspace/api-client-react";
-import { useAuth } from "@workspace/replit-auth-web";
+import { useAuth } from "@workspace/google-auth-web";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";

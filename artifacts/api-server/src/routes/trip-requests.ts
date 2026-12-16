@@ -35,7 +35,6 @@ async function requestWithOffersInfo(req: typeof tripRequestsTable.$inferSelect)
       driverName: d ? `${d.firstName ?? ""} ${d.lastName ?? ""}`.trim() || d.username : "Conductor",
       driverAvatarUrl: d?.avatarUrl ?? null,
       driverPhone: d?.phone ?? null,
-      driverBio: d?.bio ?? null,
     };
   }));
 

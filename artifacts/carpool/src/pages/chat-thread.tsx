@@ -5,7 +5,7 @@ import { ArrowLeft, Send, Wifi, WifiOff } from "lucide-react";
 import { useState, useRef, useEffect, useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { useAuth } from "@workspace/replit-auth-web";
+import { useAuth } from "@workspace/google-auth-web";
 
 type ChatMessage = {
   id: number;
@@ -32,7 +32,7 @@ export default function ChatThread() {
   const [wsConnected, setWsConnected] = useState(false);
   const wsRef = useRef<WebSocket | null>(null);
   const endRef = useRef<HTMLDivElement>(null);
-  const reconnectTimeout = useRef<ReturnType<typeof setTimeout>>();
+  const reconnectTimeout = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   useEffect(() => {
     if (initialMessages?.messages) {

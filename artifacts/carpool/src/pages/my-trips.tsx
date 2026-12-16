@@ -1,6 +1,6 @@
 import { Layout } from "@/components/layout";
 import { TripCard } from "@/components/trip-card";
-import { useGetMyBookings, useGetMyDriverTrips, useGetMyProfile, useUpdateTripStatus, useCancelBooking } from "@workspace/api-client-react";
+import { useGetMyBookings, useGetMyDriverTrips, useGetMyProfile, useUpdateTripStatus, useCancelBooking, getGetMyBookingsQueryKey, getGetMyDriverTripsQueryKey } from "@workspace/api-client-react";
 import { useState } from "react";
 import { Car, Ticket, Plus, Check, X, Clock, MessageCircle, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -104,17 +104,17 @@ export default function MyTrips() {
   const queryClient = useQueryClient();
 
   const { data: bookingsData, isLoading: loadBookings, refetch: refetchBookings } = useGetMyBookings({
-    query: { enabled: tab === "passenger" }
+    query: { queryKey: getGetMyBookingsQueryKey(), enabled: tab === "passenger" }
   });
 
   const { data: driverData, isLoading: loadDriver, refetch: refetchDriver } = useGetMyDriverTrips({
-    query: { enabled: tab === "driver" && !!profile?.isDriver }
+    query: { queryKey: getGetMyDriverTripsQueryKey(), enabled: tab === "driver" && !!profile?.isDriver }
   });
 
   const { mutate: updateStatus } = useUpdateTripStatus();
   const { mutate: cancelBooking } = useCancelBooking();
 
-  const driverTrips = (driverData?.trips ?? []) as DriverTripWithPending[];
+  const driverTrips = (driverData?.trips ?? []) as unknown as DriverTripWithPending[];
   const totalPending = driverTrips.reduce((acc, t) => acc + (t.pendingBookings?.length ?? 0), 0);
 
   const handleBookingAction = () => {
@@ -182,14 +182,14 @@ export default function MyTrips() {
                       {booking.status === "confirmed" && booking.trip?.status === "in_progress" && (
                         <button
                           className="w-full text-sm py-2 rounded-xl font-semibold bg-green-600 text-white mt-2"
-                          onClick={() => updateStatus({ tripId: booking.trip.id, data: { status: "completed" } }, { onSuccess: () => refetchPassenger() })}>
+                          onClick={() => updateStatus({ tripId: booking.trip!.id, data: { status: "completed" } }, { onSuccess: () => refetchBookings() })}>
                           ✅ Viaje terminado
                         </button>
                       )}
                       {booking.status === "confirmed" && booking.trip?.status === "scheduled" && (
                         <button
                           className="w-full text-sm py-2 rounded-xl font-semibold bg-blue-600 text-white mt-2"
-                          onClick={() => updateStatus({ tripId: booking.trip.id, data: { status: "in_progress" } }, { onSuccess: () => refetchPassenger() })}>
+                          onClick={() => updateStatus({ tripId: booking.trip!.id, data: { status: "in_progress" } }, { onSuccess: () => refetchBookings() })}>
                           🚗 Iniciar viaje
                         </button>
                       )}
@@ -232,7 +232,7 @@ export default function MyTrips() {
               ) : driverTrips.length ? (
                 driverTrips.map(trip => (
                   <div key={trip.id} className="mb-8 bg-card rounded-3xl border border-border shadow-md overflow-hidden">
-                    <TripCard trip={trip as Parameters<typeof TripCard>[0]["trip"]} hideBookButton />
+                    <TripCard trip={trip as unknown as Parameters<typeof TripCard>[0]["trip"]} hideBookButton />
 
                     {trip.confirmedPassengers?.length > 0 && (
                       <div className="px-4 pt-4 pb-3 space-y-3 border-t border-border">

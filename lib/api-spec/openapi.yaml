@@ -763,7 +763,7 @@ components:
           type: integer
         status:
           type: string
-          enum: [confirmed, cancelled]
+          enum: [pending, confirmed, cancelled]
         seatsBooked:
           type: integer
         passengerName:

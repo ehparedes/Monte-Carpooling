@@ -1,6 +1,6 @@
 import { Link } from "wouter";
 import { MapPin, Calendar, Clock, Package, Users } from "lucide-react";
-import { Trip } from "@workspace/api-client-react/src/generated/api.schemas";
+import type { Trip } from "@workspace/api-client-react";
 import { format, parseISO } from "date-fns";
 import { es } from "date-fns/locale";
 import { Badge } from "./ui/badge";

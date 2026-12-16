@@ -256,7 +256,7 @@ export default function TripDetail() {
           >
             <img
               src={tripDetail.driverAvatarUrl?.startsWith("/objects/") ? getApiUrl("api/storage") + tripDetail.driverAvatarUrl : (tripDetail.driverAvatarUrl || `https://api.dicebear.com/7.x/avataaars/svg?seed=${tripDetail.driverName}`)}
-              alt={tripDetail.driverName}
+              alt={tripDetail.driverName ?? ""}
               className="w-12 h-12 rounded-full object-cover border-2 border-primary/20"
             />
             <div className="flex-1">
